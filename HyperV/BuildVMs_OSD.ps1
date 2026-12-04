@@ -106,7 +106,8 @@ if (Test-Path "\\src\src$\Apps\Microsoft\ConfigurationManager\CMConsolePosh\Conf
     $CMModulePath = "\\src\src$\Apps\Microsoft\ConfigurationManager\CMConsolePosh\ConfigurationManager.psd1"
 }
 
-$VMNamePreFix = "VM-CM-"  #The VM will start with this name
+$VMStateCode = 'MN'
+$VMNamePreFix = "$VMStateCode-CM-"  #The VM will start with this name
 
 
 
@@ -157,6 +158,9 @@ if ($HostName -match "HPED800G6-HOST"){
 elseif ($HostName -eq "D-P-5810-VMHOST"){
     $HostName = 'P5180'
 }
+elseif ($HostName -eq "HPED800G4-33HQG"){ #Opa Oma's House
+    $HostName = '920'
+}
 elseif ($HostName -eq "HPZ2SFFG4-01M5D"){
     $HostName = 'Z2G4'
 }
@@ -183,6 +187,7 @@ elseif ($HostName -match "AURA"){
 }
 elseif ($HostName -match "R640"){
     $HostName = 'R640'
+    $VMStateCode = 'IL'
 }
 elseif ($HostName -match "HPZBSG10-GWB"){
     $HostName = 'ZBG10'
@@ -190,18 +195,23 @@ elseif ($HostName -match "HPZBSG10-GWB"){
 elseif ($HostName -eq "DELL-P7920"){
     $HostName = 'P7920'
 }
+
+elseif ($HostName -eq "NUC8I3BEH-G6BE9"){
+    $HostName = 'NUC'
+    $VMStateCode = 'IL'
+}
 else{
     $HostName = 'HVHst'
 }
 
 if ($Purpose -eq "AutoPilot"){
     $Tenant = "GARYTOWN", "2PintLab", "2PintDemo" | Out-GridView -Title "Select the Tenant you want to Join" -PassThru
-    if ($Tenant -eq "GARYTOWN"){$VMNamePreFix = "VM-$HostName-GT-"; $ExtraNotes = "Environment = GTIntune"}
-    elseif ($Tenant -eq "2PintLab"){$VMNamePreFix = "VM-$HostName-2PL-"; $ExtraNotes = "Environment = 2PLIntune"}
-    elseif ($Tenant -eq "2PintDemo"){$VMNamePreFix = "VM-$HostName-2PD-"; $ExtraNotes = "Environment = 2PDIntune"}
+    if ($Tenant -eq "GARYTOWN"){$VMNamePreFix = "$VMStateCode-$HostName-GT-"; $ExtraNotes = "Environment = GTIntune"}
+    elseif ($Tenant -eq "2PintLab"){$VMNamePreFix = "$VMStateCode-$HostName-2PL-"; $ExtraNotes = "Environment = 2PLIntune"}
+    elseif ($Tenant -eq "2PintDemo"){$VMNamePreFix = "$VMStateCode-$HostName-2PD-"; $ExtraNotes = "Environment = 2PDIntune"}
     }
 if ($Purpose -eq "Other"){
-    $VMNamePreFix = "VM-$HostName-"
+    $VMNamePreFix = "$VMStateCode-$HostName-"
 
     }
 if (!(Test-Path -Path $VMPath))
@@ -209,6 +219,7 @@ if (!(Test-Path -Path $VMPath))
     Write-Host "HyperV Path not Set correctly!" -ForegroundColor Red
     Throw "Stopping"
     }
+
 <#
 elseif (!(Test-Path -Path $BootISO))
     {
