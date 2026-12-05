@@ -158,7 +158,7 @@ if ($HostName -match "HPED800G6-HOST"){
 elseif ($HostName -eq "D-P-5810-VMHOST"){
     $HostName = 'P5180'
 }
-elseif ($HostName -eq "HPED800G4-33HQG"){ #Opa Oma's House
+elseif ($HostName -eq "HPED800G4-33HQ6"){ #Opa Oma's House
     $HostName = '920'
 }
 elseif ($HostName -eq "HPZ2SFFG4-01M5D"){
