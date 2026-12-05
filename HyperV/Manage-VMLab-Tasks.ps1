@@ -76,6 +76,6 @@ function New-ScheduleTaskPowerShellScript {
         Register-ScheduledTask -Action $action -Trigger $trigger -TaskName "$TaskName" -Principal $principal -Force -TaskPath $TaskPath
     }
     else {
-        Register-ScheduledTask -Action $action -Trigger $trigger -TaskName "$TaskName" -Principal $principal -Force -TaskPath ".\"
+        Register-ScheduledTask -Action $action -Trigger $trigger -TaskName "$TaskName" -Principal $principal -Force
     }
 }
