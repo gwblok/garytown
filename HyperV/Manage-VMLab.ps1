@@ -21,11 +21,11 @@ $DayofWeek = Get-Date -Format dddd
 
 $DayofWeekMapping = @(
     @{DayOfWeek = "Monday"; Lab2Run = "GTIntune"},
-    @{DayOfWeek = "Tuesday"; Lab2Run = "CMLAB"},
-    @{DayOfWeek = "Wednesday"; Lab2Run = "2PIntune"},
+    @{DayOfWeek = "Tuesday"; Lab2Run = "2PDIntune"},
+    @{DayOfWeek = "Wednesday"; Lab2Run = "2PLIntune"},
     @{DayOfWeek = "Thursday"; Lab2Run = "GTIntune"},
-    @{DayOfWeek = "Friday"; Lab2Run = "CMLAB"},
-    @{DayOfWeek = "Saturday"; Lab2Run = "2PIntune"}
+    @{DayOfWeek = "Friday"; Lab2Run = "2PDIntune"},
+    @{DayOfWeek = "Saturday"; Lab2Run = "2PLIntune"}
 )
 
 $Lab2Run = ($DayofWeekMapping | Where-Object {$_.DayOfWeek -match $DayofWeek}).Lab2Run
